@@ -5,135 +5,123 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Salwa Mouaddab | Portfolio - Développeuse digitale</title>
   <meta name="description" content="Portfolio de Salwa Mouaddab, stagiaire en développement digital Full-Stack : projets web et logiciels, contact.">
-  <meta name="theme-color" content="#f9d3e1">
+  <meta name="theme-color" content="#FBF8F3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Cormorant+Garamond:wght@500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <style>
+    /* ===== PALETTE : Fond / Cartes / Accent / Texte ===== */
     :root {
-      --bg-peach: #f9d3e1; --bg-cream: #fdf4f7; --bg-blue: #dfe3b8;
-      --text-brown: #3d1f1f; --text-muted: #7a5a5c; --border-soft: #e6c6bc;
+      --bg-peach: #FBF8F3;   /* Fond */
+      --bg-cream: #F0E7DB;   /* Cartes */
+      --bg-blue:  #E6DFD3;   /* Accent */
+      --taupe:    #C2A98C;   /* Texte décoratif (fond du hero, traits) */
+      --text-brown: #4A3A2E; /* Texte lisible (beige foncé) */
+      --text-muted: #6E5946;
+      --border-soft: #D9CBB8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-    body { font-family: 'Montserrat', sans-serif; color: var(--text-brown); background-color: var(--bg-peach); overflow-x: hidden; }
+    body { font-family: 'Montserrat', sans-serif; color: var(--text-brown); background: var(--bg-peach); overflow-x: hidden; }
     a:focus-visible { outline: 3px solid var(--text-brown); outline-offset: 3px; border-radius: 6px; }
 
-    /* NAVIGATION FIXE */
-    .topnav { position: sticky; top: 0; z-index: 50; background: rgba(253, 244, 247, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(61, 31, 31, 0.12); }
+    /* NAVIGATION */
+    .topnav { position: sticky; top: 0; z-index: 50; background: rgba(251,248,243,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(74,58,46,.12); }
     .topnav .inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 60px; padding: 0 8%; }
     .topnav .logo { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 600; font-size: 20px; color: var(--text-brown); text-decoration: none; white-space: nowrap; }
     .topnav ul { display: flex; gap: 26px; list-style: none; }
-    .topnav ul a { display: block; text-decoration: none; color: var(--text-muted); font-size: 13px; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.2s, border-color 0.2s; }
+    .topnav ul a { display: block; text-decoration: none; color: var(--text-muted); font-size: 13px; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
     .topnav ul a:hover, .topnav ul a.active { color: var(--text-brown); border-color: var(--text-brown); }
 
-    section.slide { min-height: calc(100vh - 60px); width: 100%; padding: 60px 8%; position: relative; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid rgba(61, 31, 31, 0.08); scroll-margin-top: 60px; }
-    section.slide:nth-of-type(even) { background-color: var(--bg-cream); }
-    section.slide:nth-of-type(odd) { background-color: var(--bg-peach); }
-
-    .page-number { position: absolute; bottom: 30px; right: 45px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; font-weight: 600; color: var(--text-brown); opacity: 0.7; }
+    section.slide { min-height: calc(100vh - 60px); width: 100%; padding: 60px 8%; position: relative; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid rgba(74,58,46,.08); scroll-margin-top: 60px; }
+    section.slide:nth-of-type(even) { background: var(--bg-cream); }
+    section.slide:nth-of-type(odd) { background: var(--bg-peach); }
+    .page-number { position: absolute; bottom: 30px; right: 45px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 28px; font-weight: 600; opacity: .6; }
     .section-tag { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-    h2.section-title { font-size: 38px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+    h2.section-title { font-size: 38px; font-weight: 800; margin-bottom: 10px; letter-spacing: -.5px; }
     h3.section-subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; font-weight: 500; color: var(--text-muted); margin-bottom: 35px; }
 
-    /* BOUTONS */
-    .btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 26px; border-radius: 10px; color: var(--bg-cream); background-color: var(--text-brown); border: 1.5px solid var(--text-brown); transition: transform 0.2s, box-shadow 0.2s; }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(61, 31, 31, 0.22); }
-    .btn.secondaire { color: var(--text-brown); background-color: transparent; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+    .btn { display: inline-block; text-decoration: none; font-size: 14px; font-weight: 600; padding: 13px 26px; border-radius: 10px; color: var(--bg-peach); background: var(--text-brown); border: 1.5px solid var(--text-brown); transition: transform .2s, box-shadow .2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(74,58,46,.22); }
+    .btn.secondaire { color: var(--text-brown); background: transparent; }
 
-    /* SLIDE 01 : DOSSIER SUR PAYSAGE */
-    #page-01 { padding: 40px 6% 110px; align-items: center;
-      background:
-        url('hero-bg.jpg') center / cover no-repeat,
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 800' preserveAspectRatio='xMidYMax slice'%3E%3Cpath fill='%23b9b46e' d='M0 330Q300 230 600 300T1440 260V800H0Z'/%3E%3Cpath fill='%238f9150' d='M0 450Q400 360 800 440T1440 400V800H0Z'/%3E%3Cpath fill='%23a8a860' d='M0 570Q500 510 1000 580T1440 550V800H0Z'/%3E%3Cg fill='%23d98fb0'%3E%3Ccircle cx='80' cy='700' r='9'/%3E%3Ccircle cx='170' cy='740' r='11'/%3E%3Ccircle cx='290' cy='690' r='8'/%3E%3Ccircle cx='420' cy='750' r='10'/%3E%3Ccircle cx='980' cy='720' r='9'/%3E%3Ccircle cx='1090' cy='760' r='12'/%3E%3Ccircle cx='1200' cy='700' r='9'/%3E%3Ccircle cx='1310' cy='745' r='11'/%3E%3Ccircle cx='1390' cy='690' r='8'/%3E%3C/g%3E%3C/svg%3E") center bottom / cover no-repeat,
-        linear-gradient(to bottom, #c3ccd0, #e6e1de 45%); }
-    .folder { position: relative; width: min(560px, 100%); margin-top: 34px; text-align: center; background: #fbd5e3; border-radius: 6px 22px 22px 22px; padding: 38px 32px 34px; box-shadow: 0 24px 50px rgba(61, 31, 31, 0.22); }
-    .folder::before { content: ""; position: absolute; left: 0; top: -30px; width: 58%; height: 44px; background: #f1b9cf; border-radius: 20px 46px 0 0; z-index: -1; }
-    .folder-photo { position: relative; width: 112px; height: 112px; margin: 0 auto 18px; border-radius: 50%; border: 2.5px dashed #c98aa6; background: #f6c4d6; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #a8607f; }
-    .folder-photo .ph-icon { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-    .folder-photo .ph-text { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; }
-    .folder-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-    .folder .welcome { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(34px, 6vw, 54px); line-height: 1; text-transform: uppercase; letter-spacing: 1px; }
-    .folder .script { font-family: 'Pinyon Script', cursive; font-size: clamp(44px, 8vw, 74px); line-height: 1.1; margin: 2px 0 12px; }
-    .folder .script sup { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 600; vertical-align: top; margin-left: 4px; }
-    .folder .who { font-weight: 800; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
-    .folder .role { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .folder .hero-actions { justify-content: center; margin: 22px 0 0; }
-    .hero-corners { position: absolute; left: 4%; right: 4%; bottom: 26px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); }
-    #page-01 .page-number { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45); opacity: 1; bottom: 50px; }
+    /* ===== PAGE 01 : COUVERTURE (dentelle + carte + polaroid) ===== */
+    #page-01 { padding: 24px 3%; align-items: center; overflow: hidden; }
+    .cover { container-type: inline-size; position: relative; overflow: hidden; background: var(--taupe); box-shadow: 0 20px 50px rgba(74,58,46,.3);
+      width: min(920px, 94vw, calc((100svh - 110px) * 1.256)); aspect-ratio: 735 / 585; }
+    .cover > * { position: absolute; }
+    .lace { inset: 0; width: 100%; height: 100%; }
+    .note1 { left: 13.2%; top: 14%; width: 9%; height: 40%; transform: rotate(-2deg); background: repeating-linear-gradient(#FBF8F3 0 5px, #D9CBB8 5px 7px); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+    .note2 { left: 8%; top: 46%; width: 40%; height: 45%; transform: rotate(10deg); background: #FBF8F3 repeating-linear-gradient(transparent 0 11px, rgba(194,169,140,.55) 11px 12px); box-shadow: 0 3px 10px rgba(0,0,0,.28); }
+    .note2 span { position: absolute; left: 12%; top: 14%; font-family: 'Pinyon Script', cursive; font-size: 3.6cqw; line-height: 1.6; color: #8a7660; white-space: pre; }
+    .card { left: 20%; top: 24%; width: 70%; height: 55%; transform: rotate(6deg); background:
+        radial-gradient(circle at 25% 30%, rgba(194,169,140,.18) 0 2px, transparent 3px) 0 0 / 14px 14px,
+        var(--bg-cream); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+    .card .script { position: absolute; left: 4%; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 6.8cqw; line-height: 1.1; color: var(--text-brown); white-space: nowrap; }
+    .card h1.script { top: 20%; } .card p.script { top: 42%; }
+    .card .role { position: absolute; left: 4%; bottom: 7%; font-size: max(8px, 1.5cqw); font-weight: 600; color: var(--text-brown); }
+    .card .infos { position: absolute; right: 4%; bottom: 6%; display: grid; grid-template-columns: auto auto; gap: .15em 2.4cqw; font-size: max(8px, 1.35cqw); line-height: 1.4; color: var(--text-brown); }
+    .card .infos span:nth-child(odd) { color: var(--text-muted); }
+    .card .infos span:nth-child(even) { text-align: right; font-weight: 600; }
+    .photo { left: 20%; top: 10.5%; width: 17%; aspect-ratio: 125 / 150; transform: rotate(8deg); background: var(--bg-blue); border: .9cqw solid #FBF8F3; border-bottom-width: 2.4cqw;
+      box-shadow: 1px 3px 10px rgba(0,0,0,.4); overflow: hidden; display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 4cqw; color: #8a7660; }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.2); }
+    .binder { left: 16.5%; top: 3%; width: 10%; filter: drop-shadow(1px 3px 3px rgba(0,0,0,.4)); }
+    #page-01 .page-number { color: var(--text-brown); }
 
-    /* SLIDE 02 : SOMMAIRE */
+    /* PAGE 02 : SOMMAIRE */
     .sommaire-list { list-style: none; max-width: 700px; margin-top: 20px; }
-    .sommaire-list li a { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 15px; text-decoration: none; color: var(--text-brown); border-bottom: 1.5px dashed rgba(61, 31, 31, 0.25); transition: all 0.25s ease; }
-    .sommaire-list li a:hover { padding-left: 28px; background-color: rgba(249, 211, 225, 0.35); border-radius: 10px; }
+    .sommaire-list li a { display: flex; justify-content: space-between; align-items: baseline; padding: 22px 15px; text-decoration: none; color: var(--text-brown); border-bottom: 1.5px dashed rgba(74,58,46,.25); transition: all .25s ease; }
+    .sommaire-list li a:hover { padding-left: 28px; background: rgba(230,223,211,.6); border-radius: 10px; }
     .sommaire-title { font-size: 22px; font-weight: 700; }
     .sommaire-num { font-family: 'Playfair Display', serif; font-style: italic; font-size: 24px; font-weight: 600; }
 
-    /* SLIDE 03 : INTRODUCTION */
-    .intro-card { background-color: var(--bg-cream); padding: 45px; border-radius: 22px; box-shadow: 0 15px 35px rgba(61, 31, 31, 0.08); max-width: 850px; }
-    .intro-card p { font-size: 16px; line-height: 1.8; color: var(--text-brown); margin-bottom: 25px; }
-    .quote-box { border-left: 4px solid var(--text-brown); padding: 15px 22px; background-color: rgba(249, 211, 225, 0.35); border-radius: 0 12px 12px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.5; }
+    /* PAGE 03 : INTRODUCTION */
+    .intro-card { background: var(--bg-cream); padding: 45px; border-radius: 22px; box-shadow: 0 15px 35px rgba(74,58,46,.08); max-width: 850px; }
+    .intro-card p { font-size: 16px; line-height: 1.8; margin-bottom: 25px; }
+    .quote-box { border-left: 4px solid var(--text-brown); padding: 15px 22px; background: rgba(230,223,211,.6); border-radius: 0 12px 12px 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 19px; line-height: 1.5; }
 
-    /* SLIDE 04 : VISION & MISSION */
+    /* PAGE 04 : VISION */
     .vision-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px; margin-top: 10px; }
-    .vision-box { background-color: var(--bg-peach); padding: 35px; border-radius: 20px; border: 1px solid rgba(61, 31, 31, 0.1); }
+    .vision-box { background: var(--bg-peach); padding: 35px; border-radius: 20px; border: 1px solid rgba(74,58,46,.1); }
     .vision-box h4 { font-size: 20px; font-weight: 800; margin-bottom: 12px; }
-    .vision-box p { font-size: 14.5px; line-height: 1.7; color: var(--text-brown); }
+    .vision-box p { font-size: 14.5px; line-height: 1.7; }
 
-    /* SLIDE 05 : MES PROJETS */
+    /* PAGE 05 : PROJETS */
     .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 26px; max-width: 1150px; margin-top: 15px; }
-    .project-card { background-color: var(--bg-cream); border-radius: 18px; padding: 24px; box-shadow: 0 10px 25px rgba(61, 31, 31, 0.07); display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(61, 31, 31, 0.08); transition: transform 0.25s, box-shadow 0.25s; }
-    .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(61, 31, 31, 0.13); }
-    .project-tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background-color: var(--bg-blue); color: var(--text-brown); padding: 4px 10px; border-radius: 20px; width: fit-content; }
+    .project-card { background: var(--bg-cream); border-radius: 18px; padding: 24px; box-shadow: 0 10px 25px rgba(74,58,46,.07); display: flex; flex-direction: column; gap: 14px; border: 1px solid rgba(74,58,46,.08); transition: transform .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(74,58,46,.13); }
+    .project-tag { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: var(--bg-blue); padding: 4px 10px; border-radius: 20px; width: fit-content; }
     .project-card h4 { font-size: 19px; font-weight: 700; }
     .project-card p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-    .project-img-preview { width: 100%; height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(61, 31, 31, 0.12); background-color: #fff; }
+    .project-img-preview { width: 100%; height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(74,58,46,.12); background: #fff; }
     .project-img-preview img { width: 100%; height: 100%; object-fit: cover; }
-
-    .meteo-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: #ffffff; background: linear-gradient(160deg, #4a90e2, #1e3c72); }
-    .meteo-preview .mp-ville { font-size: 15px; font-weight: 600; }
-    .meteo-preview .mp-icone { font-size: 46px; line-height: 1.2; }
-    .meteo-preview .mp-temp  { font-size: 40px; font-weight: 800; line-height: 1; }
-    .meteo-preview .mp-desc  { font-size: 13px; opacity: 0.85; }
-    .securite-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; color: #ffffff; background: linear-gradient(160deg, #2f4452, #121b21); }
-    .securite-preview .sp-icone { font-size: 50px; line-height: 1.1; }
-    .securite-preview .sp-titre { font-size: 17px; font-weight: 700; }
-    .securite-preview .sp-sous  { font-size: 13px; opacity: 0.8; }
-    .calc-preview { display: flex; align-items: center; justify-content: center; background: #11111b; }
-    .calc-mini { width: 140px; padding: 9px; background: #1e1e2e; border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
-    .calc-mini .cc-ecran { background: #282a3a; color: #ffffff; text-align: right; font-weight: 700; font-size: 17px; padding: 5px 9px; border-radius: 8px; margin-bottom: 7px; }
-    .calc-mini .cc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .calc-mini .cc-touches span { height: 20px; border-radius: 6px; background: #3b3d54; color: #ffffff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
-    .calc-mini .cc-touches .op { background: #f59e0b; }
-    .calc-mini .cc-touches .eff { background: #ef4444; }
-    .calc-mini .cc-touches .egal { background: #22c55e; }
-
+    .meteo-preview, .securite-preview { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; background: linear-gradient(160deg, var(--bg-blue), var(--taupe)); color: var(--text-brown); }
+    .mp-ville { font-size: 15px; font-weight: 600; } .mp-icone, .sp-icone { font-size: 46px; line-height: 1.2; }
+    .mp-temp { font-size: 40px; font-weight: 800; line-height: 1; } .mp-desc, .sp-sous { font-size: 13px; opacity: .85; } .sp-titre { font-size: 17px; font-weight: 700; }
+    .calc-preview { display: flex; align-items: center; justify-content: center; background: var(--bg-blue); }
+    .calc-mini { width: 140px; padding: 9px; background: var(--text-brown); border-radius: 12px; box-shadow: 0 8px 20px rgba(74,58,46,.35); }
+    .cc-ecran { background: #6E5946; color: #FBF8F3; text-align: right; font-weight: 700; font-size: 17px; padding: 5px 9px; border-radius: 8px; margin-bottom: 7px; }
+    .cc-touches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .cc-touches span { height: 20px; border-radius: 6px; background: #6E5946; color: #FBF8F3; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+    .cc-touches .op { background: var(--taupe); color: var(--text-brown); } .cc-touches .eff { background: #A08B75; } .cc-touches .egal { background: var(--bg-blue); color: var(--text-brown); }
     .project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
     .project-links .btn { padding: 9px 18px; font-size: 13px; border-radius: 8px; }
 
-    /* SLIDE 06 : CONTACT & MERCI */
+    /* PAGE 06 : CONTACT */
     .contact-container { text-align: center; max-width: 650px; margin: 0 auto; }
     .contact-links { display: flex; flex-direction: column; gap: 15px; margin: 30px 0 45px; }
-    .contact-links a { display: flex; justify-content: space-between; gap: 16px; text-decoration: none; color: var(--text-brown); background-color: var(--bg-peach); padding: 16px 25px; border-radius: 14px; font-weight: 600; font-size: 15px; transition: transform 0.2s, background-color 0.2s; border: 1px solid rgba(61, 31, 31, 0.12); }
+    .contact-links a { display: flex; justify-content: space-between; gap: 16px; text-decoration: none; color: var(--text-brown); background: var(--bg-peach); padding: 16px 25px; border-radius: 14px; font-weight: 600; font-size: 15px; transition: transform .2s, background-color .2s; border: 1px solid rgba(74,58,46,.12); }
     .contact-links a span { font-weight: 500; color: var(--text-muted); }
-    .contact-links a:hover { transform: scale(1.02); background-color: var(--bg-blue); }
-    .merci-footer { padding-top: 25px; border-top: 1px dashed rgba(61, 31, 31, 0.25); }
+    .contact-links a:hover { transform: scale(1.02); background: var(--bg-blue); }
+    .merci-footer { padding-top: 25px; border-top: 1px dashed rgba(74,58,46,.25); }
     .merci-footer h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 42px; }
 
     @media (max-width: 860px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-text { padding-top: 160px; order: 2; }
-      .hero-text p { margin-left: auto; margin-right: auto; }
-      .hero-actions, .hero-footer-info { justify-content: center; }
-      .badge-wrapper { order: 1; margin-top: 0; }
-      .hero-text h1 { font-size: 44px; }
-      .topnav .logo { display: none; }
-      .topnav .inner { justify-content: center; padding: 0 12px; }
-      .topnav ul { gap: 14px; }
-      .topnav ul a { font-size: 12px; }
+      .topnav .logo { display: none; } .topnav .inner { justify-content: center; padding: 0 12px; }
+      .topnav ul { gap: 14px; } .topnav ul a { font-size: 12px; }
     }
     @media (max-width: 480px) {
       .contact-links a { flex-direction: column; gap: 2px; text-align: center; }
@@ -143,7 +131,6 @@
 </head>
 <body>
 
-  <!-- NAVIGATION -->
   <nav class="topnav" aria-label="Navigation principale">
     <div class="inner">
       <a class="logo" href="#page-01">Salwa Mouaddab</a>
@@ -157,20 +144,49 @@
     </div>
   </nav>
 
-  <!-- PAGE 01 : COUVERTURE (dossier sur paysage) -->
+  <!-- PAGE 01 : COUVERTURE -->
   <section class="slide" id="page-01">
-    <div class="folder">
-      <div class="folder-photo"><svg class="ph-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="ph-text">Ta photo ici</span><img src="imageportttt.jpeg" alt="Portrait de Salwa Mouaddab" onerror="this.remove()"></div>
-      <p class="welcome">Bienvenue dans</p>
-      <p class="script">mon univers<sup>(2026)</sup></p>
-      <p class="who">Salwa Mouaddab</p>
-      <p class="role">Stagiaire en Développement Digital Full-Stack</p>
-      <div class="hero-actions">
-        <a class="btn" href="#page-05">Voir mes projets</a>
-        <a class="btn secondaire" href="#page-06">Me contacter</a>
+    <div class="cover">
+      <svg class="lace" viewBox="0 0 735 585" aria-hidden="true">
+        <defs>
+          <pattern id="ros" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="9" cy="9" r="6" fill="none" stroke="#C2A98C" stroke-width="1.2"/><circle cx="9" cy="9" r="2" fill="#C2A98C"/>
+            <path d="M9 1v4M9 13v4M1 9h4M13 9h4" stroke="#C2A98C" stroke-width="1.2"/>
+          </pattern>
+          <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9CBB8"/></pattern>
+        </defs>
+        <rect x="62" y="92" width="610" height="440" rx="8" pathLength="2080" fill="none" stroke="#D9CBB8" stroke-width="31" stroke-dasharray="20 6" stroke-linecap="round"/>
+        <rect x="62" y="92" width="610" height="440" rx="8" pathLength="2080" fill="none" stroke="#FBF8F3" stroke-width="28" stroke-dasharray="20 6" stroke-linecap="round"/>
+        <rect x="62" y="92" width="610" height="440" fill="#FBF8F3"/>
+        <rect x="62" y="92" width="610" height="440" fill="url(#mesh)"/>
+        <rect x="78" y="108" width="578" height="408" fill="none" stroke="url(#ros)" stroke-width="18"/>
+        <rect x="98" y="128" width="538" height="368" fill="none" stroke="#D9CBB8" stroke-width="1.5" stroke-dasharray="3 4"/>
+      </svg>
+
+      <div class="note1" aria-hidden="true"></div>
+      <div class="note2" aria-hidden="true"><span>idées · code
+design · web</span></div>
+
+      <div class="card">
+        <h1 class="script">Travaillons ensemble !</h1>
+        <p class="script">Je m’appelle Salwa Mouaddab</p>
+        <span class="role">Développeuse digitale</span>
+        <div class="infos">
+          <span>Fonction</span><span>Stagiaire Full-Stack</span>
+          <span>Formation</span><span>OFPPT, Développement digital</span>
+          <span>GitHub</span><span>@salwamouaddab</span>
+          <span>Tél.</span><span>+212 656376212</span>
+          <span>E-mail</span><span>mouaddab.salwa@email.com</span>
+        </div>
       </div>
+
+      <div class="photo">SM<img src="imageportttt.jpeg" alt="Portrait de Salwa Mouaddab" onerror="this.remove()"></div>
+      <svg class="binder" viewBox="0 0 60 80" aria-hidden="true">
+        <path d="M10 30V8Q10 2 16 2H44Q50 2 50 8V30" fill="none" stroke="#A08B75" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M4 28H56L52 74H8Z" fill="#4A3A2E"/>
+        <path d="M10 28Q30 38 50 28" fill="none" stroke="#6E5946" stroke-width="2"/>
+      </svg>
     </div>
-    <div class="hero-corners"><span>Salwa<br>Mouaddab</span><span>(Développeuse digitale)</span><span>OFPPT</span></div>
     <div class="page-number">01</div>
   </section>
 
@@ -206,14 +222,8 @@
     <h2 class="section-title">Ma vision et mission</h2>
     <h3 class="section-subtitle">Allier esthétique et performance technique</h3>
     <div class="vision-grid">
-      <div class="vision-box">
-        <h4>Ma Vision</h4>
-        <p>Créer des expériences numériques mémorables où le design soigné rencontre une architecture logicielle propre, accessible et évolutive.</p>
-      </div>
-      <div class="vision-box">
-        <h4>Ma Mission</h4>
-        <p>Développer des applications web et logicielles fiables, apprendre continuellement les meilleures pratiques Full-Stack et relever chaque défi technique avec rigueur.</p>
-      </div>
+      <div class="vision-box"><h4>Ma Vision</h4><p>Créer des expériences numériques mémorables où le design soigné rencontre une architecture logicielle propre, accessible et évolutive.</p></div>
+      <div class="vision-box"><h4>Ma Mission</h4><p>Développer des applications web et logicielles fiables, apprendre continuellement les meilleures pratiques Full-Stack et relever chaque défi technique avec rigueur.</p></div>
     </div>
     <div class="page-number">04</div>
   </section>
@@ -223,7 +233,6 @@
     <span class="section-tag">Réalisations</span>
     <h2 class="section-title">Mes projets</h2>
     <h3 class="section-subtitle">Réalisés avec amour et passion</h3>
-
     <div class="projects-grid">
 
       <div class="project-card">
@@ -231,9 +240,7 @@
         <h4>Bazar Al-Atika</h4>
         <p>Application web e-commerce dédiée aux objets traditionnels marocains, hébergée en ligne avec authentification et espace admin complet.</p>
         <div class="project-img-preview"><img src="bazar-previeww.jpeg" alt="Aperçu du site Bazar Al-Atika" loading="lazy"></div>
-        <div class="project-links">
-          <a class="btn" href="http://bazar-al-atika.infinityfreeapp.com" target="_blank" rel="noopener">Visiter le site</a>
-        </div>
+        <div class="project-links"><a class="btn" href="http://bazar-al-atika.infinityfreeapp.com" target="_blank" rel="noopener">Visiter le site</a></div>
       </div>
 
       <div class="project-card">
@@ -241,10 +248,7 @@
         <h4>Application Météo</h4>
         <p>Météo en temps réel pour n’importe quelle ville du monde, grâce à l’API Open-Meteo.</p>
         <div class="project-img-preview meteo-preview" role="img" aria-label="Aperçu de l'application météo">
-          <span class="mp-ville">Casablanca, Maroc</span>
-          <span class="mp-icone">☀️</span>
-          <span class="mp-temp">21°C</span>
-          <span class="mp-desc">Ciel dégagé</span>
+          <span class="mp-ville">Casablanca, Maroc</span><span class="mp-icone">☀️</span><span class="mp-temp">21°C</span><span class="mp-desc">Ciel dégagé</span>
         </div>
         <div class="project-links">
           <a class="btn" href="https://salwamouaddab.github.io/https-salwamouaddab.github.io-meteo-app-/" target="_blank" rel="noopener">Voir l'application</a>
@@ -257,9 +261,7 @@
         <h4>Gestion Sécurité &amp; Gardiennage</h4>
         <p>Application web de gestion pour une société de sécurité et de gardiennage, accessible en ligne depuis n'importe quel navigateur.</p>
         <div class="project-img-preview securite-preview" role="img" aria-label="Aperçu de l'application de gestion de sécurité et gardiennage">
-          <span class="sp-icone">🛡️</span>
-          <span class="sp-titre">Gestion Sécurité</span>
-          <span class="sp-sous">&amp; Gardiennage</span>
+          <span class="sp-icone">🛡️</span><span class="sp-titre">Gestion Sécurité</span><span class="sp-sous">&amp; Gardiennage</span>
         </div>
         <div class="project-links">
           <a class="btn" href="https://salwamouaddab.github.io/gestion_securite_gardiennage/" target="_blank" rel="noopener">Voir l'application</a>
@@ -272,8 +274,7 @@
         <h4>Calculatrice (basique)</h4>
         <p>Calculatrice avec interface graphique réalisée en Python / Tkinter, avec thème sombre et boutons arrondis.</p>
         <div class="project-img-preview calc-preview" role="img" aria-label="Aperçu de la calculatrice Tkinter">
-          <div class="calc-mini">
-            <div class="cc-ecran">0</div>
+          <div class="calc-mini"><div class="cc-ecran">0</div>
             <div class="cc-touches">
               <span class="eff">C</span><span class="eff">⌫</span><span class="op">%</span><span class="op">÷</span>
               <span>7</span><span>8</span><span>9</span><span class="op">×</span>
@@ -294,8 +295,7 @@
         <h4>Calculatrice PyQt</h4>
         <p>Calculatrice avec interface graphique réalisée en Python / PyQt5, dans le même style que la version Tkinter.</p>
         <div class="project-img-preview calc-preview" role="img" aria-label="Aperçu de la calculatrice PyQt5">
-          <div class="calc-mini">
-            <div class="cc-ecran">0</div>
+          <div class="calc-mini"><div class="cc-ecran">0</div>
             <div class="cc-touches">
               <span class="eff">C</span><span class="eff">⌫</span><span class="op">%</span><span class="op">÷</span>
               <span>7</span><span>8</span><span>9</span><span class="op">×</span>
@@ -326,10 +326,7 @@
         <a href="mailto:mouaddab.salwa@email.com">E-mail <span>mouaddab.salwa@email.com</span></a>
         <a href="https://github.com/salwamouaddab" target="_blank" rel="noopener">GitHub <span>github.com/salwamouaddab</span></a>
       </div>
-      <footer class="merci-footer">
-        <h2>Merci</h2>
-        <p>Salwa Mouaddab — 2026</p>
-      </footer>
+      <footer class="merci-footer"><h2>Merci</h2><p>Salwa Mouaddab — 2026</p></footer>
     </div>
     <div class="page-number">06</div>
   </section>
