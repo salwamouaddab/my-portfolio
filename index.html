@@ -5,21 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Salwa Mouaddab | Portfolio - Développeuse digitale</title>
   <meta name="description" content="Portfolio de Salwa Mouaddab, stagiaire en développement digital Full-Stack : projets web et logiciels, contact.">
-  <meta name="theme-color" content="#FBF8F3">
+  <meta name="theme-color" content="#000000">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== PALETTE : Fond / Cartes / Accent / Texte ===== */
+    /* ===== PALETTE tirée de l'image d'accueil ===== */
     :root {
-      --bg-peach: #FBF8F3;   /* Fond */
-      --bg-cream: #F0E7DB;   /* Cartes */
-      --bg-blue:  #E6DFD3;   /* Accent */
-      --taupe:    #C2A98C;   /* Texte décoratif (fond du hero, traits) */
-      --text-brown: #4A3A2E; /* Texte lisible (beige foncé) */
-      --text-muted: #6E5946;
-      --border-soft: #D9CBB8;
+      --bg-peach: #000000;   /* Fond : noir */
+      --bg-cream: #141214;   /* Sections alternées : noir doux */
+      --bg-blue:  #E9E4E0;   /* Accent : papier / dentelle */
+      --pink:     #F2B9D2;   /* Rose de la carte */
+      --pink-deep:#E4B0C6;   /* Rose du polaroid */
+      --pink-ink: #2A1822;   /* Texte sur rose */
+      --taupe:    #B9B5B0;
+      --text-brown: #EFEAE4; /* Texte sur noir */
+      --text-muted: #B9B2AA;
+      --border-soft: #3a3638;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -47,29 +50,14 @@
     .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(74,58,46,.22); }
     .btn.secondaire { color: var(--text-brown); background: transparent; }
 
-    /* ===== PAGE 01 : COUVERTURE (dentelle + carte + polaroid) ===== */
-    #page-01 { padding: 24px 3%; align-items: center; overflow: hidden; }
-    .cover { container-type: inline-size; position: relative; overflow: hidden; background: var(--taupe); box-shadow: 0 20px 50px rgba(74,58,46,.3);
-      width: min(920px, 94vw, calc((100svh - 110px) * 1.256)); aspect-ratio: 735 / 585; }
-    .cover > * { position: absolute; }
-    .lace { inset: 0; width: 100%; height: 100%; }
-    .note1 { left: 13.2%; top: 14%; width: 9%; height: 40%; transform: rotate(-2deg); background: repeating-linear-gradient(#FBF8F3 0 5px, #D9CBB8 5px 7px); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
-    .note2 { left: 8%; top: 46%; width: 40%; height: 45%; transform: rotate(10deg); background: #FBF8F3 repeating-linear-gradient(transparent 0 11px, rgba(194,169,140,.55) 11px 12px); box-shadow: 0 3px 10px rgba(0,0,0,.28); }
-    .note2 span { position: absolute; left: 12%; top: 14%; font-family: 'Pinyon Script', cursive; font-size: 3.6cqw; line-height: 1.6; color: #8a7660; white-space: pre; }
-    .card { left: 20%; top: 24%; width: 70%; height: 55%; transform: rotate(6deg); background:
-        radial-gradient(circle at 25% 30%, rgba(194,169,140,.18) 0 2px, transparent 3px) 0 0 / 14px 14px,
-        var(--bg-cream); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
-    .card .script { position: absolute; left: 4%; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 6.8cqw; line-height: 1.1; color: var(--text-brown); white-space: nowrap; }
-    .card h1.script { top: 20%; } .card p.script { top: 42%; }
-    .card .role { position: absolute; left: 4%; bottom: 7%; font-size: max(8px, 1.5cqw); font-weight: 600; color: var(--text-brown); }
-    .card .infos { position: absolute; right: 4%; bottom: 6%; display: grid; grid-template-columns: auto auto; gap: .15em 2.4cqw; font-size: max(8px, 1.35cqw); line-height: 1.4; color: var(--text-brown); }
-    .card .infos span:nth-child(odd) { color: var(--text-muted); }
-    .card .infos span:nth-child(even) { text-align: right; font-weight: 600; }
-    .photo { left: 20%; top: 10.5%; width: 17%; aspect-ratio: 125 / 150; transform: rotate(8deg); background: var(--bg-blue); border: .9cqw solid #FBF8F3; border-bottom-width: 2.4cqw;
-      box-shadow: 1px 3px 10px rgba(0,0,0,.4); overflow: hidden; display: grid; place-items: center; font-family: 'Playfair Display', serif; font-size: 4cqw; color: #8a7660; }
-    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.2); }
-    .binder { left: 16.5%; top: 3%; width: 10%; filter: drop-shadow(1px 3px 3px rgba(0,0,0,.4)); }
-    #page-01 .page-number { color: var(--text-brown); }
+    /* ===== PAGE 01 : ACCUEIL ===== */
+    section.slide#page-01 { padding: 20px 3%; align-items: center; background: #000; }
+    .accueil-wrap { container-type: inline-size; position: relative; width: min(100%, calc((100vh - 100px) * 1.2495)); margin: 0 auto; }
+    .accueil { display: block; width: 100%; height: auto; }
+    .accueil-titre { position: absolute; left: 54%; top: 52.5%; transform: translate(-50%, -50%) rotate(8.5deg); margin: 0; width: 72%; text-align: center;
+      font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: 12.5cqw; line-height: 1.05; color: var(--pink-ink); }
+    .accueil-titre span { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     /* PAGE 02 : SOMMAIRE */
     .sommaire-list { list-style: none; max-width: 700px; margin-top: 20px; }
@@ -127,6 +115,38 @@
       .contact-links a { flex-direction: column; gap: 2px; text-align: center; }
       .page-number { right: 20px; bottom: 16px; }
     }
+
+    /* ===== THEME NOIR / ROSE / PAPIER (couleurs de l'image) ===== */
+    section.slide { border-bottom-color: rgba(233,228,224,.1); }
+    .topnav { background: rgba(0,0,0,.92); border-bottom-color: rgba(233,228,224,.15); }
+    .topnav ul a:hover, .topnav ul a.active { border-color: var(--pink); color: var(--text-brown); }
+    h3.section-subtitle, .section-tag { color: var(--pink); }
+    .btn { background: var(--pink); color: var(--pink-ink); border-color: var(--pink); }
+    .btn:hover { box-shadow: 0 8px 18px rgba(242,185,210,.25); }
+    .btn.secondaire { background: transparent; color: var(--pink); }
+    .sommaire-list li a { border-bottom-color: rgba(233,228,224,.25); }
+    .sommaire-list li a:hover { background: rgba(242,185,210,.14); }
+    .sommaire-num { color: var(--pink); }
+    .intro-card, .project-card { background: var(--pink); color: var(--pink-ink); border-color: transparent; box-shadow: 0 15px 35px rgba(0,0,0,.4); }
+    .project-card p { color: #5A3A4A; }
+    .quote-box { background: rgba(255,255,255,.35); border-left-color: var(--pink-ink); }
+    .project-tag { background: var(--bg-blue); color: var(--pink-ink); }
+    .project-card .btn { background: var(--pink-ink); color: #fff; border-color: var(--pink-ink); }
+    .project-card .btn.secondaire { background: transparent; color: var(--pink-ink); }
+    .project-img-preview { border-color: rgba(42,24,34,.2); }
+    .vision-box { background: #000; border: 1px solid rgba(233,228,224,.2); }
+    .meteo-preview, .securite-preview { background: linear-gradient(160deg, #f8d4e2, var(--pink-deep)); color: var(--pink-ink); }
+    .calc-preview { background: var(--bg-blue); }
+    .calc-mini { background: #1a1a1a; }
+    .cc-ecran { background: #2b2b2b; color: #f4f1ea; }
+    .cc-touches span { background: #333; color: #f4f1ea; }
+    .cc-touches .op, .cc-touches .egal { background: var(--pink); color: var(--pink-ink); }
+    .cc-touches .eff { background: #bdbdbd; color: #1a1a1a; }
+    .contact-links a { background: #000; border-color: rgba(233,228,224,.2); }
+    .contact-links a:hover { background: var(--pink); color: var(--pink-ink); }
+    .contact-links a:hover span { color: var(--pink-ink); }
+    .merci-footer { border-top-color: rgba(233,228,224,.25); }
+    .merci-footer h2 { color: var(--pink); }
   </style>
 </head>
 <body>
@@ -144,50 +164,12 @@
     </div>
   </nav>
 
-  <!-- PAGE 01 : COUVERTURE -->
+  <!-- PAGE 01 : ACCUEIL -->
   <section class="slide" id="page-01">
-    <div class="cover">
-      <svg class="lace" viewBox="0 0 735 585" aria-hidden="true">
-        <defs>
-          <pattern id="ros" width="18" height="18" patternUnits="userSpaceOnUse">
-            <circle cx="9" cy="9" r="6" fill="none" stroke="#C2A98C" stroke-width="1.2"/><circle cx="9" cy="9" r="2" fill="#C2A98C"/>
-            <path d="M9 1v4M9 13v4M1 9h4M13 9h4" stroke="#C2A98C" stroke-width="1.2"/>
-          </pattern>
-          <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r=".9" fill="#D9CBB8"/></pattern>
-        </defs>
-        <rect x="62" y="92" width="610" height="440" rx="8" pathLength="2080" fill="none" stroke="#D9CBB8" stroke-width="31" stroke-dasharray="20 6" stroke-linecap="round"/>
-        <rect x="62" y="92" width="610" height="440" rx="8" pathLength="2080" fill="none" stroke="#FBF8F3" stroke-width="28" stroke-dasharray="20 6" stroke-linecap="round"/>
-        <rect x="62" y="92" width="610" height="440" fill="#FBF8F3"/>
-        <rect x="62" y="92" width="610" height="440" fill="url(#mesh)"/>
-        <rect x="78" y="108" width="578" height="408" fill="none" stroke="url(#ros)" stroke-width="18"/>
-        <rect x="98" y="128" width="538" height="368" fill="none" stroke="#D9CBB8" stroke-width="1.5" stroke-dasharray="3 4"/>
-      </svg>
-
-      <div class="note1" aria-hidden="true"></div>
-      <div class="note2" aria-hidden="true"><span>idées · code
-design · web</span></div>
-
-      <div class="card">
-        <h1 class="script">Travaillons ensemble !</h1>
-        <p class="script">Je m’appelle Salwa Mouaddab</p>
-        <span class="role">Développeuse digitale</span>
-        <div class="infos">
-          <span>Fonction</span><span>Stagiaire Full-Stack</span>
-          <span>Formation</span><span>OFPPT, Développement digital</span>
-          <span>GitHub</span><span>@salwamouaddab</span>
-          <span>Tél.</span><span>+212 656376212</span>
-          <span>E-mail</span><span>mouaddab.salwa@email.com</span>
-        </div>
-      </div>
-
-      <div class="photo">SM<img src="imageportttt.jpeg" alt="Portrait de Salwa Mouaddab" onerror="this.remove()"></div>
-      <svg class="binder" viewBox="0 0 60 80" aria-hidden="true">
-        <path d="M10 30V8Q10 2 16 2H44Q50 2 50 8V30" fill="none" stroke="#A08B75" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M4 28H56L52 74H8Z" fill="#4A3A2E"/>
-        <path d="M10 28Q30 38 50 28" fill="none" stroke="#6E5946" stroke-width="2"/>
-      </svg>
+    <div class="accueil-wrap">
+      <img class="accueil" src="accueil.jpg" alt="Collage de papeterie : dentelle, carte rose, photo et trombone">
+      <h1 class="accueil-titre"><span>Welcome to</span><span>my portfolio</span><span class="sr-only">Salwa Mouaddab, développeuse digitale</span></h1>
     </div>
-    <div class="page-number">01</div>
   </section>
 
   <!-- PAGE 02 : SOMMAIRE -->
